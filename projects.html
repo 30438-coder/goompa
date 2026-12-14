@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผลงาน | Student Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="site.js"></script></head>
+<body class="font-sans text-slate-800 bg-white" data-page="projects"><div id="navbar"></div>
+<main class="max-w-6xl mx-auto px-4 py-12">
+<h1 class="font-head text-3xl text-navy font-bold">ผลงานและโครงงาน</h1>
+<div id="filters" class="flex flex-wrap gap-2 mt-6">
+<button data-f="all" class="f px-4 py-2 rounded-full border">ทั้งหมด</button><button data-f="academic" class="f px-4 py-2 rounded-full border">วิชาการ</button><button data-f="creative" class="f px-4 py-2 rounded-full border">กิจกรรม/สร้างสรรค์</button></div>
+<div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div></main>
+<div id="modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4"><div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-auto">
+<img id="mImg" class="w-full aspect-video object-cover" alt=""><div class="p-6"><h2 id="mTitle" class="font-head text-2xl text-navy font-bold"></h2><p id="mTag" class="text-gold font-semibold mt-1"></p><p id="mDesc" class="mt-3 leading-relaxed"></p>
+<button id="mClose" class="mt-5 bg-navy text-white px-5 py-2 rounded-lg">ปิด</button></div></div></div>
+<script>
+const P=[
+/* เปลี่ยนรูปแต่ละชิ้นที่ฟิลด์ img (เช่น images/project1.jpg) */
+{c:'academic',t:'แดชบอร์ดคุณภาพอากาศโรงเรียน',g:'ชนะเลิศระดับเขต 2568',img:'https://images.unsplash.com/photo-1460925895917-afdab827c52f',d:'ติดตั้งเซนเซอร์ PM2.5 5 จุด เก็บข้อมูลตลอดภาคเรียน แล้วสร้างแดชบอร์ดให้โรงเรียนใช้ปรับกิจกรรมกลางแจ้ง'},
+{c:'academic',t:'สารสกัดเปลือกส้มโอกำจัดกลิ่น',g:'งานวิทยาศาสตร์แห่งชาติ',img:'https://images.unsplash.com/photo-1532094349884-543bc11b234d',d:'ทดลองสกัดน้ำมันหอมระเหยจากเปลือกส้มโอ เปรียบเทียบประสิทธิภาพลดกลิ่นอับในรองเท้ากับผลิตภัณฑ์ทั่วไป'},
+{c:'academic',t:'สำรวจเวลาเรียนกับผลสอบ',g:'โครงงานสถิติ ม.5',img:'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8',d:'สำรวจนักเรียน 300 คน วิเคราะห์ความสัมพันธ์ระหว่างเวลาอ่านหนังสือกับคะแนนสอบด้วยสถิติเชิงพรรณนาและสหสัมพันธ์'},
+{c:'creative',t:'ค่ายสอนน้องด้วยข้อมูล',g:'จิตอาสา หัวหน้าโครงการ',img:'https://images.unsplash.com/photo-1559027615-cd4628902d4a',d:'ออกแบบกิจกรรมสอนอ่านกราฟให้นักเรียนประถม 40 คน ในโรงเรียนต่างจังหวัดเป็นเวลา 3 วัน'},
+{c:'creative',t:'โปสเตอร์รณรงค์ลดขยะ',g:'ประกวดออกแบบระดับโรงเรียน',img:'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0',d:'ออกแบบโปสเตอร์และคลิปสั้นรณรงค์คัดแยกขยะ ยอดรับชมรวมกว่า 10,000 ครั้ง'},
+{c:'creative',t:'เว็บไซต์ชมรมวิทยาศาสตร์',g:'ผลงานพัฒนาเว็บ',img:'https://images.unsplash.com/photo-1498050108023-c5249f4df085',d:'สร้างเว็บไซต์ด้วย HTML และ Tailwind CSS รวบรวมกิจกรรมของชมรมและระบบสมัครสมาชิก'}];
+const grid=document.getElementById('grid'),m=document.getElementById('modal');
+P.forEach((p,i)=>{grid.insertAdjacentHTML('beforeend',`<article data-c="${p.c}" class="rounded-xl overflow-hidden border hover:shadow-lg flex flex-col">
+<!-- เปลี่ยนเป็นรูปผลงานที่ ${i+1}: images/project${i+1}.jpg -->
+<img src="${p.img}?w=800&q=80" alt="${p.t}" class="aspect-video object-cover w-full"><div class="p-4 flex flex-col grow"><h3 class="font-semibold text-navy">${p.t}</h3><p class="text-sm text-slate-600 mt-1 grow">${p.g}</p>
+<button data-i="${i}" class="open mt-4 border border-navy text-navy rounded-lg py-2 hover:bg-navy hover:text-white">ดูรายละเอียด</button></div></article>`)});
+grid.onclick=e=>{const b=e.target.closest('.open');if(!b)return;const p=P[b.dataset.i];
+mImg.src=p.img+'?w=1200&q=80';mImg.alt=p.t;mTitle.textContent=p.t;mTag.textContent=p.g;mDesc.textContent=p.d;m.classList.remove('hidden');m.classList.add('flex')};
+const close=()=>{m.classList.add('hidden');m.classList.remove('flex')};mClose.onclick=close;m.onclick=e=>{if(e.target===m)close()};document.addEventListener('keydown',e=>e.key==='Escape'&&close());
+const fb=[...document.querySelectorAll('.f')];
+function setF(f){fb.forEach(b=>{const a=b.dataset.f===f;b.classList.toggle('bg-navy',a);b.classList.toggle('text-white',a)});
+document.querySelectorAll('#grid article').forEach(a=>a.style.display=(f==='all'||a.dataset.c===f)?'':'none')}
+fb.forEach(b=>b.onclick=()=>setF(b.dataset.f));setF('all');
+</script>
+<div id="footer"></div></body></html>

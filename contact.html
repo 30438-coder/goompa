@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ติดต่อ | Student Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="site.js"></script></head>
+<body class="font-sans text-slate-800 bg-white" data-page="contact"><div id="navbar"></div>
+<main class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10">
+<div><h1 class="font-head text-3xl text-navy font-bold">ติดต่อ</h1>
+<ul class="mt-6 space-y-3"><li>📧 nattida.portfolio@example.com</li><li>📞 081-234-5678</li><li>💬 Line: @nattida.p</li><li>📷 Instagram: @nattida.portfolio</li></ul>
+<!-- เปลี่ยนเป็นรูป QR Code Line ของคุณ: images/qr-line.png -->
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https://line.me/ti/p/~nattida.p" alt="QR Code Line" class="w-40 h-40 mt-6 border rounded-xl p-2">
+<p class="text-sm text-slate-600 mt-2">สแกนเพื่อเพิ่มเพื่อนใน Line</p></div>
+<form id="f" class="bg-mist p-6 rounded-2xl space-y-4">
+<label class="block">ชื่อ<input required class="mt-1 w-full border rounded-lg p-2 bg-white"></label>
+<label class="block">อีเมล<input type="email" required class="mt-1 w-full border rounded-lg p-2 bg-white"></label>
+<label class="block">ข้อความ<textarea required rows="5" class="mt-1 w-full border rounded-lg p-2 bg-white"></textarea></label>
+<button class="bg-navy text-white px-6 py-3 rounded-lg">ส่งข้อความ</button><p id="ok" class="hidden text-green-700">ส่งข้อความแล้ว ขอบคุณที่ติดต่อ</p></form></main>
+<script>f.onsubmit=e=>{e.preventDefault();ok.classList.remove('hidden');f.reset()}</script>
+<div id="footer"></div></body></html>
